@@ -127,9 +127,16 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
       </ul>
       <h4>Gudang / stok 0 / SKU nonaktif</h4>
       <ul>
-        <li>Gudang multi-select; default semua gudang aktif.</li>
+        <li>Gudang multi-select; default <b>semua gudang aktif</b>.</li>
         <li>Default sembunyikan baris jika opening + semua mutasi + ending = 0; ada toggle “Tampilkan stok 0”.</li>
         <li>SKU nonaktif/dihapus tetap muncul jika ada saldo atau mutasi di periode; jika tidak → sembunyikan.</li>
+      </ul>
+      <h4>Perbedaan filter gudang vs Real Time Stock</h4>
+      <ul>
+        <li><b>Real Time Stock — By Location:</b> operator <b>wajib pilih gudang</b> dulu baru data/export jalan (bukan default “semua”). Ada juga filter warehouse level / tree.</li>
+        <li><b>Real Time Stock — By SKU:</b> filter gudang opsional; kolom bisa pivot per gudang.</li>
+        <li><b>Inventory Report (keputusan end user):</b> multi-select, default semua gudang aktif — beda UX dengan RTS By Location. Tim IT perlu pastikan performa aman saat “semua gudang” + periode 31 hari.</li>
+        <li>Karena Sales Outbound memakai <b>Outbound Approved</b> (bukan DO), filter WH yang mencakup gudang shipper/3PL akan menampilkan keluar stok di WH itu saat outbound di-approve — itu perilaku yang diharapkan.</li>
       </ul>
       <h4>Export</h4>
       <ul>
@@ -144,7 +151,7 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
       <table class="def">
         <thead><tr><th>Kolom</th><th>Definisi</th><th>Tampilan</th></tr></thead>
         <tbody>
-          <tr><th>Sales Outbound</th><td>Keluar karena order penjualan yang sudah <b>DO / shipped</b> (bukan order dibuat saja). Cakupan: <b>platform &amp; general</b>.</td><td>Boleh minus</td></tr>
+          <tr><th>Sales Outbound</th><td>Keluar stok penjualan saat <b>Sales Outbound (mutation outbound) Approved</b> yang merefer order — <b>bukan</b> saat Delivery Order dibuat. DO masih di gudang shipper; stok belum “out” dari WH shipper. Cakupan order: <b>platform &amp; general</b>.</td><td>Boleh minus</td></tr>
           <tr><th>Return Order Inbound</th><td>Qty yang <b>benar-benar masuk gudang</b> dari Sales Return &amp; Failed Ship (restock / diterima). Bukan qty Lost.</td><td>Plus</td></tr>
           <tr><th>Inbound</th><td>Masuk dari Purchase Inbound (PO), transfer antar gudang (sisi masuk), hasil produksi/assembly (sisi masuk).</td><td>Plus</td></tr>
           <tr><th>Outbound</th><td>Keluar non-penjualan: transfer (sisi keluar), pemakaian komponen assembly, Retur PO, serta <b>Lost yang sumbernya dokumen non-adjustment</b> (lihat mapping detail).</td><td>Boleh minus</td></tr>
@@ -167,8 +174,10 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
 
       <h4>Sales Outbound</h4>
       <ul>
-        <li>Sumber: Delivery Order / shipped dari penjualan <b>platform &amp; general</b> (Approved / setara shipped yang dipakai report stok lain).</li>
-        <li>Tidak termasuk: order baru dibuat, picking belum ship.</li>
+        <li>Sumber: dokumen <b>Sales Outbound / Outbound External (tipe Sales Order) yang sudah Approved</b>, merefer order penjualan <b>platform &amp; general</b>.</li>
+        <li>Gudang yang terpengaruh = gudang asal outbound (sering gudang shipper / 3PL) — konsisten dengan filter WH report.</li>
+        <li><b>Bukan</b> Delivery Order: DO belum mengeluarkan stok dari WH shipper (barang masih di gudang shipper).</li>
+        <li>Tidak termasuk: order baru dibuat, picking/packing, DO created, outbound belum Approved.</li>
       </ul>
 
       <h4>Return Order Inbound</h4>
@@ -337,9 +346,11 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
   <article class="card"><span class="badge b-ans">F5</span><p class="q">Transfer internal vs external</p><div class="answer-box">Keduanya masuk (Inbound sisi tujuan, Outbound sisi asal; Lost → Outbound).</div></article>
   <article class="card"><span class="badge b-ans">F6</span><p class="q">Unit</p><div class="answer-box">Primary unit SKU.</div></article>
   <article class="card"><span class="badge b-ans">F7</span><p class="q">Letak menu</p><div class="answer-box">SCM → Report → Inventory Report.</div></article>
+  <article class="card"><span class="badge b-ans">F8</span><p class="q">Sales Outbound = DO atau Outbound Approved?</p><div class="answer-box"><b>Outbound Approved</b> (refer order platform &amp; general). Bukan DO — DO masih di WH shipper.</div></article>
+  <article class="card"><span class="badge b-ans">F9</span><p class="q">Filter gudang vs Real Time Stock</p><div class="answer-box">Inventory Report: multi-select, default semua WH aktif. RTS By Location: wajib pilih WH dulu (beda UX).</div></article>
 </section>
 
-<p class="foot">Artifact OlshopERP · Inventory Report · v2 mapping sumber transaksi</p>
+<p class="foot">Artifact OlshopERP · Inventory Report · v3 Sales Outbound=Outbound Approved; WH vs RTS</p>
 </main>
 <script>
 (function(){
