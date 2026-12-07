@@ -128,6 +128,7 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
       <h4>Gudang / stok 0 / SKU nonaktif</h4>
       <ul>
         <li>Gudang: <b>wajib dipilih dulu</b> (multi-select), samakan pola <b>Real Time Stock By Location</b> — tidak ada default “semua gudang” agar query tidak terlalu berat.</li>
+        <li>Filter gudang <b>boleh memilih gudang 3PL / shipper</b> juga (bukan hanya gudang internal), supaya Sales Outbound di WH shipper terlihat saat outbound di-approve.</li>
         <li>Default sembunyikan baris jika opening + semua mutasi + ending = 0; ada toggle “Tampilkan stok 0”.</li>
         <li>SKU nonaktif/dihapus tetap muncul jika ada saldo atau mutasi di periode; jika tidak → sembunyikan.</li>
       </ul>
@@ -135,6 +136,7 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
       <ul>
         <li><b>Keputusan final:</b> samakan dengan <b>Real Time Stock By Location</b> — operator <b>wajib pilih gudang</b> (multi-select boleh) sebelum data/export jalan. <b>Tidak</b> default “semua gudang aktif” (terlalu berat untuk report periode).</li>
         <li>Tanpa gudang terpilih: tabel kosong / tidak load data; export diblok (sama semangat RTS).</li>
+        <li>Multi-select mencakup <b>gudang internal dan gudang 3PL / shipper</b> — keduanya bisa dipilih di filter.</li>
         <li>Karena Sales Outbound = <b>Outbound Approved</b>, pilih WH shipper/3PL akan menampilkan keluar di WH itu saat outbound di-approve.</li>
       </ul>
       <h4>Export</h4>
@@ -346,10 +348,10 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
   <article class="card"><span class="badge b-ans">F6</span><p class="q">Unit</p><div class="answer-box">Primary unit SKU.</div></article>
   <article class="card"><span class="badge b-ans">F7</span><p class="q">Letak menu</p><div class="answer-box">SCM → Report → Inventory Report.</div></article>
   <article class="card"><span class="badge b-ans">F8</span><p class="q">Sales Outbound = DO atau Outbound Approved?</p><div class="answer-box"><b>Outbound Approved</b> (refer order platform &amp; general). Bukan DO — DO masih di WH shipper.</div></article>
-  <article class="card"><span class="badge b-ans">F9</span><p class="q">Filter gudang vs Real Time Stock</p><div class="answer-box"><b>Disamakan dengan RTS By Location:</b> wajib pilih WH dulu; multi-select OK; tidak default semua gudang.</div></article>
+  <article class="card"><span class="badge b-ans">F9</span><p class="q">Filter gudang vs Real Time Stock</p><div class="answer-box"><b>Disamakan dengan RTS By Location:</b> wajib pilih WH dulu; multi-select OK; tidak default semua gudang. Boleh select gudang <b>3PL / shipper</b> juga.</div></article>
 </section>
 
-<p class="foot">Artifact OlshopERP · Inventory Report · v4 WH filter wajib seperti RTS By Location</p>
+<p class="foot">Artifact OlshopERP · Inventory Report · v5 WH filter: wajib pilih + boleh 3PL/shipper</p>
 </main>
 <script>
 (function(){
