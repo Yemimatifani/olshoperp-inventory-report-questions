@@ -69,6 +69,7 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
     <div class="tabs" role="tablist">
       <button class="tab-btn" role="tab" id="tab-final" aria-selected="true" aria-controls="panel-final" type="button">Final Requirement</button>
       <button class="tab-btn" role="tab" id="tab-questions" aria-selected="false" aria-controls="panel-questions" type="button">Questions (arsip)</button>
+      <button class="tab-btn" role="tab" id="tab-progress" aria-selected="false" aria-controls="panel-progress" type="button">Progress pengerjaan</button>
     </div>
   </div>
 </header>
@@ -87,21 +88,6 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
     </ul>
   </div>
 
-  <div class="note" id="progress">
-    <h2>Progress pengerjaan (update wajib saat screening / Done card)</h2>
-    <p style="margin:0 0 10px">Request ID Lark (semua card): <b>reczz28iUC98x380</b> · Induk <b>ETM-18004</b>. Sumber spesifikasi + tracker pecahan card. Setiap card Jira Inventory Report <b>wajib</b> melampirkan URL halaman ini. Saat Hazel / agent screening card (atau card Done), <b>update baris progress</b> di tabel ini (status + catatan singkat + tanggal WIB).</p>
-    <table class="def">
-      <thead><tr><th>Card</th><th>Jira</th><th>Scope</th><th>Status</th><th>Catatan / last update</th></tr></thead>
-      <tbody>
-        <tr><td><b>Induk</b></td><td>ETM-18004</td><td>Overview + FR keseluruhan</td><td>Desc dikunci / pecahan aktif</td><td>—</td></tr>
-        <tr><td><b>A — Shell menu</b></td><td>ETM-18005</td><td>Menu, filter periode &amp; WH, grain, stok 0, company</td><td>Not started</td><td>—</td></tr>
-        <tr><td><b>B — Opening &amp; Ending</b></td><td>ETM-18006</td><td>Hitung Opening/Ending (batas detik WIB)</td><td>Not started</td><td>—</td></tr>
-        <tr><td><b>C — Kolom mutasi</b></td><td>ETM-18007</td><td>Mapping sumber + anti double-count</td><td>Not started</td><td>—</td></tr>
-        <tr><td><b>D — Export Excel</b></td><td>ETM-18008</td><td>Export = tabel + header periode/gudang</td><td>Not started</td><td>—</td></tr>
-      </tbody>
-    </table>
-    <p class="muted" style="margin:10px 0 0">Status yang dipakai: Not started · In progress · QA Review · Done · Blocked. Repo Pages: commit ke <code>Yemimatifani/olshoperp-inventory-report-questions</code> lalu push <code>main</code>.</p>
-  </div>
 
   <div class="warn">
     <h2>Prinsip utama mapping mutasi</h2>
@@ -367,25 +353,59 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
   <article class="card"><span class="badge b-ans">F9</span><p class="q">Filter gudang vs Real Time Stock</p><div class="answer-box"><b>Disamakan dengan RTS By Location:</b> wajib pilih WH dulu; multi-select OK; tidak default semua gudang. Boleh select gudang <b>3PL / shipper</b> juga.</div></article>
 </section>
 
-<p class="foot">Artifact OlshopERP · Inventory Report · v7 progress linked ETM-18005..18008 · Request ID origin</p>
+
+<section class="panel" id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
+  <div class="note" id="progress">
+
+    <h2>Progress pengerjaan (update wajib saat screening / Done card)</h2>
+    <p style="margin:0 0 10px">Request ID Lark (semua card): <b>reczz28iUC98x380</b> · Induk <b>ETM-18004</b>. Tracker pengerjaan Inventory Report (pecahan Improvement, plus Error / Test Case bila ada). Setiap card terkait <b>wajib</b> melampirkan URL ini. Saat Hazel / agent screening atau Done, <b>update baris</b> di tabel (status + catatan + tanggal WIB). Spesifikasi tetap di tab Final Requirement.</p>
+    <table class="def">
+      <thead><tr><th>Card</th><th>Jira</th><th>Scope</th><th>Status</th><th>Catatan / last update</th></tr></thead>
+      <tbody>
+        <tr><td><b>Induk</b></td><td>ETM-18004</td><td>Overview + FR keseluruhan</td><td>Desc dikunci / pecahan aktif</td><td>—</td></tr>
+        <tr><td><b>A — Shell menu</b></td><td>ETM-18005</td><td>Menu, filter periode &amp; WH, grain, stok 0, company</td><td>Not started</td><td>—</td></tr>
+        <tr><td><b>B — Opening &amp; Ending</b></td><td>ETM-18006</td><td>Hitung Opening/Ending (batas detik WIB)</td><td>Not started</td><td>—</td></tr>
+        <tr><td><b>C — Kolom mutasi</b></td><td>ETM-18007</td><td>Mapping sumber + anti double-count</td><td>Not started</td><td>—</td></tr>
+        <tr><td><b>D — Export Excel</b></td><td>ETM-18008</td><td>Export = tabel + header periode/gudang</td><td>Not started</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin:10px 0 0">Status yang dipakai: Not started · In progress · QA Review · Done · Blocked. Repo Pages: commit ke <code>Yemimatifani/olshoperp-inventory-report-questions</code> lalu push <code>main</code>.</p>
+  
+  </div>
+  <div class="okbox">
+    <h2>Cara update (agent / Hazel)</h2>
+    <ul>
+      <li>Tab ini <b>terpisah</b> dari Final Requirement — dipakai untuk jejak pengerjaan &amp; screening.</li>
+      <li>Boleh ditambah baris untuk card <b>Error</b>, <b>Test Case</b>, atau Relates lain yang terkait Inventory Report (jangan timpa FR).</li>
+      <li>Saat screening QA Review / card Done: update kolom Status + Catatan + tanggal WIB, commit &amp; push repo Pages.</li>
+      <li>Status: Not started · In progress · QA Review · Done · Blocked · Failed (bila Error/TC).</li>
+    </ul>
+  </div>
+  <p class="muted">Repo: <a href="https://github.com/Yemimatifani/olshoperp-inventory-report-questions">Yemimatifani/olshoperp-inventory-report-questions</a></p>
+</section>
+
+<p class="foot">Artifact OlshopERP · Inventory Report · v8 Progress tab terpisah (siap Error/TC)</p>
 </main>
 <script>
 (function(){
   const tabs=[
-    {btn:document.getElementById('tab-final'),panel:document.getElementById('panel-final')},
-    {btn:document.getElementById('tab-questions'),panel:document.getElementById('panel-questions')},
+    {btn:document.getElementById('tab-final'),panel:document.getElementById('panel-final'),hash:'#final'},
+    {btn:document.getElementById('tab-questions'),panel:document.getElementById('panel-questions'),hash:'#questions'},
+    {btn:document.getElementById('tab-progress'),panel:document.getElementById('panel-progress'),hash:'#progress'},
   ];
   function activate(target){
-    tabs.forEach(({btn,panel})=>{
+    tabs.forEach(({btn,panel,hash})=>{
       const on=btn===target;
       btn.setAttribute('aria-selected',on?'true':'false');
       panel.classList.toggle('active',on);
       panel.hidden=!on;
+      if(on) history.replaceState(null,'', hash);
     });
-    history.replaceState(null,'', target.id==='tab-questions'?'#questions':'#final');
   }
   tabs.forEach(({btn})=>btn.addEventListener('click',()=>activate(btn)));
-  activate(location.hash==='#questions'?document.getElementById('tab-questions'):document.getElementById('tab-final'));
+  const map={ '#questions':'tab-questions', '#progress':'tab-progress' };
+  const id=map[location.hash]||'tab-final';
+  activate(document.getElementById(id));
 })();
 </script>
 </body>
