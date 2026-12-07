@@ -9,36 +9,35 @@
   --ink:#1c1917; --muted:#57534e; --line:#e7e5e4; --bg:#fafaf9; --card:#fff;
   --teal:#0f766e; --teal-soft:#ccfbf1; --amber:#b45309; --amber-soft:#fef3c7;
   --sky:#0369a1; --sky-soft:#e0f2fe; --green:#047857; --green-soft:#ecfdf5;
+  --rose:#be123c; --rose-soft:#ffe4e6;
   --font:"Segoe UI", ui-sans-serif, system-ui, sans-serif;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font)}
 .hero{background:linear-gradient(160deg,#1e3a5f 0%,#0f766e 70%);color:#fff;padding:28px 18px 20px}
-.hero-inner{max-width:860px;margin:0 auto}
+.hero-inner{max-width:920px;margin:0 auto}
 .hero h1{margin:0 0 8px;font-size:1.4rem;line-height:1.25}
-.hero p{margin:0;opacity:.95;max-width:70ch}
-.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+.hero p{margin:0;opacity:.95;max-width:72ch}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
 .tabs{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}
 .tab-btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:.95rem}
 .tab-btn[aria-selected="true"]{background:#fff;color:#0f766e;border-color:#fff}
 .panel{display:none;padding-top:16px}
 .panel.active{display:block}
-.note,.okbox{border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.note,.okbox,.warn{border-radius:14px;padding:14px 16px;margin:0 0 16px}
 .note{background:var(--sky-soft);border:1px solid #bae6fd;color:#0c4a6e}
 .okbox{background:var(--teal-soft);border:1px solid #99f6e4}
-.okbox h2,.note h2,.section h2{margin:0 0 8px;font-size:1.05rem}
-.okbox ul{margin:0;padding-left:1.2rem}
-.okbox li{margin:4px 0}
+.warn{background:var(--amber-soft);border:1px solid #fde68a;color:#78350f}
+.okbox h2,.note h2,.warn h2,.section h2{margin:0 0 8px;font-size:1.05rem}
+.okbox ul,.warn ul{margin:0;padding-left:1.2rem}
+.okbox li,.warn li{margin:4px 0}
 .section{margin:22px 0 8px}
 .section p{margin:6px 0 0;color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .card .q{font-weight:700;margin:0 0 8px}
-.card .why{color:var(--muted);font-size:.95rem;margin:0 0 10px}
 .badge{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;margin:0 6px 8px 0}
 .b-ans{background:var(--green-soft);color:var(--green)}
-.b-done{background:var(--teal-soft);color:var(--teal)}
 .answer-box{margin-top:10px;padding:12px;border-radius:12px;background:var(--green-soft);border:1px solid #a7f3d0;color:#065f46}
-.answer-box b{color:var(--green)}
 .acc{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:12px 0;overflow:hidden}
 .acc-sum{list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;font-size:1.05rem;display:flex;justify-content:space-between;gap:12px}
 .acc-sum::-webkit-details-marker{display:none}
@@ -54,16 +53,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font)}
 .mini{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafaf9}
 .mini b{display:block;margin-bottom:2px}
 .foot{margin-top:28px;color:var(--muted);font-size:.9rem}
-table.def{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:8px}
+table.def{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
 table.def th,table.def td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 table.def th{background:#f5f5f4}
+table.def .no{background:var(--rose-soft);color:var(--rose);font-weight:700;white-space:nowrap}
+table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;white-space:nowrap}
+.pill{display:inline-block;background:#f5f5f4;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:.8rem;margin:2px 2px 0 0}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="hero-inner">
     <h1>Inventory Report — Final Requirement</h1>
-    <p>Menu report stok per periode (baru). Jawaban end user sudah dikunci. Tab <b>Final Requirement</b> = spesifikasi. Tab <b>Questions</b> = arsip Q&amp;A.</p>
+    <p>Menu report stok per periode (baru). Termasuk klarifikasi mapping mutasi: <b>ikut dokumen sumber</b>, bukan pukul rata Stock Addition/Deduction. Update: jawaban follow-up IT (status Approved, tanda minus, platform+general, primary unit, letak menu).</p>
     <div class="tabs" role="tablist">
       <button class="tab-btn" role="tab" id="tab-final" aria-selected="true" aria-controls="panel-final" type="button">Final Requirement</button>
       <button class="tab-btn" role="tab" id="tab-questions" aria-selected="false" aria-controls="panel-questions" type="button">Questions (arsip)</button>
@@ -74,169 +76,270 @@ table.def th{background:#f5f5f4}
 <main class="wrap">
 <section class="panel active" id="panel-final" role="tabpanel" aria-labelledby="tab-final">
   <div class="okbox">
-    <h2>Status</h2>
+    <h2>Status (dikunci)</h2>
     <ul>
       <li><b>Nama menu:</b> Inventory Report</li>
-      <li><b>Jenis:</b> menu <b>baru</b> (bukan pengganti Real Time Stock / Product Ending Stock)</li>
-      <li>Jawaban end user dikunci (13 poin).</li>
+      <li><b>Letak:</b> SCM → Report → Inventory Report</li>
+      <li><b>Jenis:</b> menu baru (Real Time Stock &amp; Product Ending Stock tetap)</li>
+      <li><b>Hanya transaksi Approved</b> (konsisten report lain)</li>
+      <li><b>Unit:</b> primary unit SKU</li>
+      <li><b>Angka keluar</b> (Sales Outbound / Outbound): boleh tampil <b>minus</b></li>
+    </ul>
+  </div>
+
+  <div class="warn">
+    <h2>Prinsip utama mapping mutasi</h2>
+    <ul>
+      <li>Klasifikasi kolom mengikuti <b>dokumen bisnis sumber</b>, bukan sekadar tipe teknis Stock Addition / Stock Deduction.</li>
+      <li>Banyak alur (Transfer External, Processing/TF lain, Failed Ship, Sales Return, Opname) bisa <b>meng-generate</b> dokumen Addition/Deduction turunan. Dokumen turunan itu <b>tidak dihitung lagi</b> sebagai Correction, dan tidak boleh double-count.</li>
+      <li>Correction hanya untuk penyesuaian stok yang memang sumbernya adjustment/opname mandiri.</li>
     </ul>
   </div>
 
   <details class="acc" open>
     <summary class="acc-sum">1 · Identitas menu &amp; posisi</summary>
     <div class="acc-body">
-      <h4>Keputusan</h4>
       <ul>
-        <li>Nama di sidebar / sistem: <b>Inventory Report</b>.</li>
-        <li>Ini <b>menu baru</b>.</li>
-        <li>Menu lama tetap ada karena fungsinya beda:
-          <ul>
-            <li><b>Real Time Stock</b> / <b>Product Ending Stock</b> → snapshot stok saat ini / ending stock.</li>
-            <li><b>Inventory Report</b> → stok + mutasi dalam <b>periode tanggal</b> (opening → mutasi → ending).</li>
-          </ul>
-        </li>
+        <li>Nama: <b>Inventory Report</b></li>
+        <li>Sidebar: <b>Supply Chain → Report → Inventory Report</b></li>
+        <li>Menu baru. Snapshot (Real Time Stock / Product Ending Stock) tetap ada — fungsinya berbeda dari report periode.</li>
+        <li>Company: hanya company yang sedang dipilih.</li>
       </ul>
     </div>
   </details>
 
   <details class="acc" open>
-    <summary class="acc-sum">2 · Filter periode &amp; arti angka</summary>
+    <summary class="acc-sum">2 · Filter periode, gudang, stok 0, SKU</summary>
     <div class="acc-body">
-      <h4>Filter tanggal</h4>
+      <h4>Periode</h4>
       <ul>
-        <li>Timezone: <b>WIB (Asia/Jakarta)</b>.</li>
-        <li>Batas jam: tanggal mulai <b>00:00</b> s/d tanggal selesai <b>23:59</b>.</li>
+        <li>Timezone <b>WIB</b>; tanggal mulai 00:00 s/d tanggal selesai 23:59.</li>
+        <li><b>Opening</b> = stok akhir hari sebelum tanggal mulai.</li>
+        <li><b>Ending</b> = stok akhir tanggal selesai.</li>
+        <li>Mutasi = hanya yang terjadi di dalam periode.</li>
+        <li>Batas awal: <b>maks 31 hari</b> (bisa naik ke 3 bulan setelah performa aman).</li>
       </ul>
-      <h4>Arti stok</h4>
+      <h4>Grain &amp; kolom identitas</h4>
       <ul>
-        <li><b>Opening</b> = stok akhir hari <b>sebelum</b> tanggal mulai.</li>
-        <li><b>Ending</b> = stok akhir pada tanggal selesai.</li>
-        <li>Kolom mutasi = hanya transaksi yang terjadi <b>di dalam</b> periode.</li>
+        <li>1 baris = <b>1 gudang + 1 SKU</b> (bukan rak/lokasi).</li>
+        <li>Satu kolom System Product (Code + Name). Kolom ID dihapus.</li>
+        <li>Qty dalam <b>primary unit</b> SKU.</li>
       </ul>
-      <h4>Batas maksimal periode</h4>
+      <h4>Gudang / stok 0 / SKU nonaktif</h4>
       <ul>
-        <li><b>Maksimal 31 hari</b> untuk tahap awal.</li>
-        <li>Bisa dinaikkan ke <b>3 bulan</b> setelah performa terbukti aman.</li>
+        <li>Gudang multi-select; default semua gudang aktif.</li>
+        <li>Default sembunyikan baris jika opening + semua mutasi + ending = 0; ada toggle “Tampilkan stok 0”.</li>
+        <li>SKU nonaktif/dihapus tetap muncul jika ada saldo atau mutasi di periode; jika tidak → sembunyikan.</li>
       </ul>
-    </div>
-  </details>
-
-  <details class="acc" open>
-    <summary class="acc-sum">3 · Grain baris &amp; kolom identitas</summary>
-    <div class="acc-body">
+      <h4>Export</h4>
       <ul>
-        <li>Satu baris = <b>1 gudang + 1 SKU</b> (bukan level lokasi/rak).</li>
-        <li>Kolom produk: <b>cukup satu kolom System Product</b> (Code + Name). Tidak perlu pisah Products vs SKU seperti mockup UPFOS.</li>
-        <li>Kolom <b>ID dihapus</b> (tidak ditampilkan).</li>
+        <li>Excel wajib; kolom sama dengan tabel; header berisi info periode &amp; gudang.</li>
       </ul>
     </div>
   </details>
 
   <details class="acc" open>
-    <summary class="acc-sum">4 · Definisi kolom mutasi</summary>
+    <summary class="acc-sum">3 · Definisi kolom mutasi (ringkas)</summary>
     <div class="acc-body">
       <table class="def">
-        <thead><tr><th>Kolom</th><th>Definisi (final)</th></tr></thead>
+        <thead><tr><th>Kolom</th><th>Definisi</th><th>Tampilan</th></tr></thead>
         <tbody>
-          <tr><th>Sales Outbound</th><td>Keluar karena order penjualan yang sudah <b>DO / shipped</b> — bukan sekadar order dibuat.</td></tr>
-          <tr><th>Return Order Inbound</th><td>Masuk dari <b>sales return</b> dan <b>failed ship</b> yang sudah diterima gudang.</td></tr>
-          <tr><th>Inbound</th><td>Masuk dari <b>PO / purchase inbound</b>, <b>transfer antar gudang (masuk)</b>, dan <b>hasil produksi / assembly</b>.</td></tr>
-          <tr><th>Outbound</th><td>Keluar non-penjualan: <b>transfer antar gudang (keluar)</b>, <b>pemakaian komponen assembly</b>, <b>Retur PO</b>.</td></tr>
-          <tr><th>Correction</th><td><b>Stock Addition</b>, <b>Stock Deduction</b>, dan <b>Opname</b>.</td></tr>
+          <tr><th>Sales Outbound</th><td>Keluar karena order penjualan yang sudah <b>DO / shipped</b> (bukan order dibuat saja). Cakupan: <b>platform &amp; general</b>.</td><td>Boleh minus</td></tr>
+          <tr><th>Return Order Inbound</th><td>Qty yang <b>benar-benar masuk gudang</b> dari Sales Return &amp; Failed Ship (restock / diterima). Bukan qty Lost.</td><td>Plus</td></tr>
+          <tr><th>Inbound</th><td>Masuk dari Purchase Inbound (PO), transfer antar gudang (sisi masuk), hasil produksi/assembly (sisi masuk).</td><td>Plus</td></tr>
+          <tr><th>Outbound</th><td>Keluar non-penjualan: transfer (sisi keluar), pemakaian komponen assembly, Retur PO, serta <b>Lost yang sumbernya dokumen non-adjustment</b> (lihat mapping detail).</td><td>Boleh minus</td></tr>
+          <tr><th>Correction</th><td>Hanya penyesuaian mandiri: Stock Addition/Deduction <b>manual</b> + Stock Opname (lihat anti-double-count).</td><td>Signed sesuai arah</td></tr>
         </tbody>
       </table>
-      <p class="muted" style="margin-top:10px">Opening / Ending mengikuti aturan periode di bagian 2.</p>
+      <p class="muted">Semua angka di atas hanya dari transaksi <b>Approved</b>.</p>
     </div>
   </details>
 
   <details class="acc" open>
-    <summary class="acc-sum">5 · Filter gudang, stok 0, SKU nonaktif, company</summary>
+    <summary class="acc-sum">4 · Mapping dokumen sumber → kolom (WAJIB untuk develop)</summary>
     <div class="acc-body">
-      <h4>Gudang</h4>
+      <h4>Aturan umum</h4>
       <ul>
-        <li>Bisa dipilih <b>multi-select</b>.</li>
-        <li>Default: <b>semua gudang aktif</b>.</li>
+        <li>Tentukan kolom dari <b>dokumen asal</b> (header bisnis), lalu agregasi qty ke gudang+SKU.</li>
+        <li>Jika dokumen asal meng-generate dokumen turunan (Addition/Deduction/TF scrap, dll.), qty dihitung <b>sekali</b> lewat dokumen asal — dokumen turunan <b>diabaikan</b> agar tidak dobel.</li>
+        <li>Stock Addition / Deduction hanya masuk Correction jika <b>mandiri</b> (tidak bertipe turunan lost/opname/transfer/FS/SR/processing).</li>
       </ul>
-      <h4>Baris stok 0</h4>
+
+      <h4>Sales Outbound</h4>
       <ul>
-        <li>Default: <b>sembunyikan</b> jika opening, semua mutasi, dan ending = 0.</li>
-        <li>Sediakan toggle <b>“Tampilkan stok 0”</b>.</li>
+        <li>Sumber: Delivery Order / shipped dari penjualan <b>platform &amp; general</b> (Approved / setara shipped yang dipakai report stok lain).</li>
+        <li>Tidak termasuk: order baru dibuat, picking belum ship.</li>
       </ul>
-      <h4>SKU nonaktif / dihapus</h4>
+
+      <h4>Return Order Inbound</h4>
       <ul>
-        <li><b>Tetap muncul</b> jika ada saldo atau mutasi di periode tersebut.</li>
-        <li>Jika tidak ada keduanya → sembunyikan.</li>
+        <li>Sales Return — qty Restock / diterima gudang (Approved).</li>
+        <li>Failed Ship — qty Restock / diterima gudang (Approved).</li>
+        <li><b>Tidak termasuk</b> qty Lost / Scrap dari SR atau FS (lihat Outbound / jalur khusus di bawah).</li>
       </ul>
-      <h4>Company</h4>
+
+      <h4>Inbound</h4>
       <ul>
-        <li>Hanya data <b>company yang sedang dipilih</b>.</li>
+        <li>Purchase Inbound (dari PO) — Approved.</li>
+        <li>Transfer antar gudang — sisi <b>gudang tujuan</b> (masuk), mencakup Transfer Internal dan Transfer External.</li>
+        <li>Assembly / produksi — sisi hasil barang jadi yang masuk stok.</li>
+      </ul>
+
+      <h4>Outbound</h4>
+      <ul>
+        <li>Transfer antar gudang — sisi <b>gudang asal</b> (keluar), Internal + External.</li>
+        <li>Assembly — pemakaian komponen.</li>
+        <li>Purchase Return (Retur PO) — keluar ke supplier.</li>
+        <li><b>Lost items</b> yang sistemnya membuat Stock Deduction turunan dari:
+          <ul>
+            <li>Transfer External (mis. lost saat inbound TF External)</li>
+            <li>Transfer / Processing lain yang generate Lost → Deduction</li>
+            <li>Failed Ship Lost</li>
+            <li>Sales Return Lost</li>
+          </ul>
+          → masuk <b>Outbound</b> (atau dampak keluar non-penjualan) dengan label sumber = dokumen induk; <span class="pill">bukan Correction</span>
+        </li>
+      </ul>
+
+      <h4>Correction — hanya ini</h4>
+      <ul>
+        <li>Stock Addition <b>manual / mandiri</b> (bukan child Opname / bukan hasil generate dokumen lain).</li>
+        <li>Stock Deduction <b>manual / mandiri</b> (bukan <code>process_type = lost</code> dari TF/FS/SR/Processing, bukan child Opname).</li>
+        <li>Stock Opname (Approved) — surplus/minus opname.</li>
       </ul>
     </div>
   </details>
 
   <details class="acc" open>
-    <summary class="acc-sum">6 · Export Excel</summary>
+    <summary class="acc-sum">5 · Dokumen turunan Addition/Deduction — anti double-count</summary>
     <div class="acc-body">
+      <p class="muted">Tabel di bawah: dokumen yang sering “melahirkan” Addition/Deduction lain. Qty report mengikuti kolom dokumen sumber; dokumen anak tidak dijumlah lagi.</p>
+      <table class="def">
+        <thead>
+          <tr>
+            <th>Dokumen sumber (induk)</th>
+            <th>Dokumen turunan yang sering muncul</th>
+            <th>Kolom Inventory Report</th>
+            <th>Turunan dihitung?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Transfer External — Lost Items</td>
+            <td>Stock Deduction (Open/Approved, process lost / inventory adjustment)</td>
+            <td><b>Outbound</b> (source: Transfer External Lost)</td>
+            <td class="no">Tidak (hindari dobel)</td>
+          </tr>
+          <tr>
+            <td>Transfer / Processing lain — flow Lost</td>
+            <td>Stock Deduction lost</td>
+            <td><b>Outbound</b> (source: dokumen TF/Processing induk)</td>
+            <td class="no">Tidak</td>
+          </tr>
+          <tr>
+            <td>Failed Ship — Lost</td>
+            <td>Stock Deduction (Return Expense / process lost)</td>
+            <td><b>Outbound</b> (source: Failed Ship Lost)<br><span class="muted">Restock FS → Return Order Inbound</span></td>
+            <td class="no">Tidak</td>
+          </tr>
+          <tr>
+            <td>Sales Return — Lost</td>
+            <td>Stock Deduction lost (auto)</td>
+            <td><b>Outbound</b> (source: Sales Return Lost)<br><span class="muted">Restock SR → Return Order Inbound</span></td>
+            <td class="no">Tidak</td>
+          </tr>
+          <tr>
+            <td>Sales Return — Broken/Scrap</td>
+            <td>Transfer ke WH scrap (bukan Correction)</td>
+            <td>Ikuti dampak stok sesuai jalur TF scrap (bukan Correction)</td>
+            <td class="no">Tidak sebagai Correction</td>
+          </tr>
+          <tr>
+            <td>Stock Opname</td>
+            <td>Sistem bisa men-generate Stock Addition / Deduction untuk selisih</td>
+            <td><b>Correction</b> (source: Opname)</td>
+            <td class="no">Addition/Deduction anak tidak dihitung terpisah</td>
+          </tr>
+          <tr>
+            <td>Stock Addition manual (tanpa induk lost/opname/TF)</td>
+            <td>—</td>
+            <td><b>Correction</b></td>
+            <td class="yes">Ya (itu sumbernya)</td>
+          </tr>
+          <tr>
+            <td>Stock Deduction manual (bukan lost turunan)</td>
+            <td>—</td>
+            <td><b>Correction</b></td>
+            <td class="yes">Ya (itu sumbernya)</td>
+          </tr>
+        </tbody>
+      </table>
+      <h4>Implementasi (petunjuk ke tim IT)</h4>
       <ul>
-        <li><b>Ya</b>, wajib ada Export Excel.</li>
-        <li>Kolom sama persis dengan tabel di layar.</li>
-        <li>Header file ditambah info <b>periode</b> dan <b>gudang</b>.</li>
+        <li>Saat query mutasi, deteksi apakah Addition/Deduction punya <b>transaction_reference</b> / <b>process_type = lost</b> ke induk TF External, Processing, Failed Ship, Sales Return, atau Opname.</li>
+        <li>Jika ya → skip dari bucket Correction; pastikan qty sudah terwakili lewat bucket dokumen induk.</li>
+        <li>Jika tidak (mandiri) → Correction.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="acc" open>
+    <summary class="acc-sum">6 · Arti “Transfer Internal vs External” (klarifikasi poin 5)</summary>
+    <div class="acc-body">
+      <p>Pertanyaan sebelumnya: apakah transfer yang masuk kolom Inbound/Outbound hanya internal, atau termasuk external?</p>
+      <ul>
+        <li><b>Transfer Internal</b> = pindah stok antar gudang di dalam alur internal company.</li>
+        <li><b>Transfer External</b> = Transfer External (mis. ke/dari gudang eksternal / 3PL), termasuk dampak Lost Items-nya.</li>
+      </ul>
+      <p><b>Keputusan final:</b> keduanya masuk report.</p>
+      <ul>
+        <li>Sisi gudang tujuan → <b>Inbound</b></li>
+        <li>Sisi gudang asal → <b>Outbound</b></li>
+        <li>Lost pada alur transfer → <b>Outbound</b> (bukan Correction), lihat tabel mapping</li>
       </ul>
     </div>
   </details>
 
   <div class="section">
     <h2>Developing / Testing effort (kasar)</h2>
-    <p>Bukan janji jadwal — untuk diskusi prioritas.</p>
   </div>
   <div class="grid2">
-    <div class="mini"><b>Developing effort</b>sedang–berat (periode opening/ending + mapping mutasi multi-sumber + filter gudang)</div>
-    <div class="mini"><b>Testing effort</b>berat (banyak jenis dokumen mutasi; edge stok 0 / SKU nonaktif; batas 31 hari)</div>
+    <div class="mini"><b>Developing effort</b>berat (opening/ending periode + mapping multi-sumber + exclude deduction turunan)</div>
+    <div class="mini"><b>Testing effort</b>berat (TF External lost, FS/SR lost vs restock, Opname child add/deduct, tanda minus, 31 hari)</div>
   </div>
 </section>
 
 <section class="panel" id="panel-questions" role="tabpanel" aria-labelledby="tab-questions" hidden>
   <div class="note">
-    <h2>Arsip pertanyaan &amp; jawaban</h2>
-    <p style="margin:0">Jejak keputusan end user (13 poin). Tidak dihapus.</p>
+    <h2>Arsip Q&amp;A</h2>
+    <p style="margin:0">13 jawaban awal end user + follow-up klarifikasi IT.</p>
   </div>
 
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">1. Nama Menu</p><div class="answer-box"><b>Inventory Report</b></div></article>
+  <article class="card"><span class="badge b-ans">1</span><p class="q">Nama Menu</p><div class="answer-box">Inventory Report</div></article>
+  <article class="card"><span class="badge b-ans">2</span><p class="q">Menu baru atau perbaikan?</p><div class="answer-box">Menu baru. Real Time Stock &amp; Product Ending Stock tetap.</div></article>
+  <article class="card"><span class="badge b-ans">3</span><p class="q">Arti filter tanggal</p><div class="answer-box">Opening = akhir hari sebelum start; Ending = akhir tanggal selesai; mutasi dalam periode; WIB 00:00–23:59.</div></article>
+  <article class="card"><span class="badge b-ans">4</span><p class="q">Batas maksimal periode</p><div class="answer-box">Maks 31 hari awal; bisa ke 3 bulan setelah performa OK.</div></article>
+  <article class="card"><span class="badge b-ans">5</span><p class="q">Level satu baris</p><div class="answer-box">1 gudang + 1 SKU.</div></article>
+  <article class="card"><span class="badge b-ans">6</span><p class="q">Products vs SKU</p><div class="answer-box">Satu kolom System Product (Code + Name).</div></article>
+  <article class="card"><span class="badge b-ans">7</span><p class="q">Kolom ID</p><div class="answer-box">Hapus.</div></article>
+  <article class="card"><span class="badge b-ans">8</span><p class="q">Definisi kolom mutasi</p><div class="answer-box">Lihat Final Requirement §3–§5 (termasuk anti double-count).</div></article>
+  <article class="card"><span class="badge b-ans">9</span><p class="q">Gudang</p><div class="answer-box">Multi-select; default semua gudang aktif.</div></article>
+  <article class="card"><span class="badge b-ans">10</span><p class="q">Baris stok 0</p><div class="answer-box">Sembunyikan jika semua 0; toggle “Tampilkan stok 0”.</div></article>
+  <article class="card"><span class="badge b-ans">11</span><p class="q">Export Excel</p><div class="answer-box">Ya; kolom sama; header periode &amp; gudang.</div></article>
+  <article class="card"><span class="badge b-ans">12</span><p class="q">Company</p><div class="answer-box">Company yang sedang dipilih.</div></article>
+  <article class="card"><span class="badge b-ans">13</span><p class="q">SKU nonaktif/dihapus</p><div class="answer-box">Muncul jika ada saldo/mutasi di periode; jika tidak → sembunyi.</div></article>
 
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">2. Menu baru atau perbaikan?</p><div class="answer-box"><b>Menu baru.</b> Real Time Stock &amp; Product Ending Stock tetap ada (snapshot vs periode).</div></article>
-
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">3. Arti filter tanggal</p><div class="answer-box">Opening = stok akhir hari sebelum tanggal mulai; Ending = stok akhir tanggal selesai; mutasi hanya dalam periode. Timezone <b>WIB</b>, jam <b>00:00–23:59</b>.</div></article>
-
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">4. Batas maksimal periode</p><div class="answer-box"><b>Maksimal 31 hari</b> untuk awal; bisa naik ke <b>3 bulan</b> setelah performa terbukti.</div></article>
-
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">5. Level satu baris data</p><div class="answer-box"><b>1 gudang + 1 SKU</b> (bukan lokasi/rak).</div></article>
-
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">6. Kolom Products vs SKU</p><div class="answer-box">Cukup <b>satu kolom System Product (Code + Name)</b>.</div></article>
-
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">7. Kolom ID</p><div class="answer-box"><b>Hapus.</b></div></article>
-
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">8. Definisi kolom mutasi</p><div class="answer-box">
-    <ul style="margin:8px 0 0;padding-left:1.2rem">
-      <li><b>Sales Outbound</b> — DO/shipped (bukan order dibuat saja)</li>
-      <li><b>Return Order Inbound</b> — sales return + failed ship sudah diterima gudang</li>
-      <li><b>Inbound</b> — PO/purchase inbound, transfer masuk, assembly/produksi</li>
-      <li><b>Outbound</b> — transfer keluar, komponen assembly, Retur PO</li>
-      <li><b>Correction</b> — Stock Addition, Deduction, Opname</li>
-    </ul>
-  </div></article>
-
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">9. Gudang yang masuk report</p><div class="answer-box">Multi-select; default <b>semua gudang aktif</b>.</div></article>
-
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">10. Baris stok 0</p><div class="answer-box">Sembunyikan jika opening + semua mutasi + ending = 0. Toggle <b>“Tampilkan stok 0”</b>.</div></article>
-
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">11. Export Excel</p><div class="answer-box">Ya; kolom sama dengan tabel; header + info periode &amp; gudang.</div></article>
-
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">12. Company</p><div class="answer-box">Company yang sedang dipilih saja.</div></article>
-
-  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">13. SKU nonaktif / dihapus</p><div class="answer-box">Tetap muncul jika ada saldo atau mutasi di periode; kalau tidak ada keduanya → sembunyikan.</div></article>
+  <div class="section"><h2>Follow-up klarifikasi</h2></div>
+  <article class="card"><span class="badge b-ans">F1</span><p class="q">Hanya Approved?</p><div class="answer-box">Ya — konsisten report lain.</div></article>
+  <article class="card"><span class="badge b-ans">F2</span><p class="q">Correction vs Lost deduction turunan</p><div class="answer-box">Tidak pukul rata Addition/Deduction. Ikut dokumen sumber. Lost dari TF External / Processing / FS / SR → bukan Correction. Opname child add/deduct tidak dobel. Detail di Final Requirement §4–§5.</div></article>
+  <article class="card"><span class="badge b-ans">F3</span><p class="q">Tanda angka keluar</p><div class="answer-box">Boleh minus.</div></article>
+  <article class="card"><span class="badge b-ans">F4</span><p class="q">Cakupan Sales Outbound</p><div class="answer-box">Platform &amp; general.</div></article>
+  <article class="card"><span class="badge b-ans">F5</span><p class="q">Transfer internal vs external</p><div class="answer-box">Keduanya masuk (Inbound sisi tujuan, Outbound sisi asal; Lost → Outbound).</div></article>
+  <article class="card"><span class="badge b-ans">F6</span><p class="q">Unit</p><div class="answer-box">Primary unit SKU.</div></article>
+  <article class="card"><span class="badge b-ans">F7</span><p class="q">Letak menu</p><div class="answer-box">SCM → Report → Inventory Report.</div></article>
 </section>
 
-<p class="foot">Artifact OlshopERP · Inventory Report · jawaban end user dikunci</p>
+<p class="foot">Artifact OlshopERP · Inventory Report · v2 mapping sumber transaksi</p>
 </main>
 <script>
 (function(){
