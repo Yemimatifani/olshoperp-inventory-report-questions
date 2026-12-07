@@ -127,16 +127,15 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
       </ul>
       <h4>Gudang / stok 0 / SKU nonaktif</h4>
       <ul>
-        <li>Gudang multi-select; default <b>semua gudang aktif</b>.</li>
+        <li>Gudang: <b>wajib dipilih dulu</b> (multi-select), samakan pola <b>Real Time Stock By Location</b> — tidak ada default “semua gudang” agar query tidak terlalu berat.</li>
         <li>Default sembunyikan baris jika opening + semua mutasi + ending = 0; ada toggle “Tampilkan stok 0”.</li>
         <li>SKU nonaktif/dihapus tetap muncul jika ada saldo atau mutasi di periode; jika tidak → sembunyikan.</li>
       </ul>
-      <h4>Perbedaan filter gudang vs Real Time Stock</h4>
+      <h4>Filter gudang = pola Real Time Stock</h4>
       <ul>
-        <li><b>Real Time Stock — By Location:</b> operator <b>wajib pilih gudang</b> dulu baru data/export jalan (bukan default “semua”). Ada juga filter warehouse level / tree.</li>
-        <li><b>Real Time Stock — By SKU:</b> filter gudang opsional; kolom bisa pivot per gudang.</li>
-        <li><b>Inventory Report (keputusan end user):</b> multi-select, default semua gudang aktif — beda UX dengan RTS By Location. Tim IT perlu pastikan performa aman saat “semua gudang” + periode 31 hari.</li>
-        <li>Karena Sales Outbound memakai <b>Outbound Approved</b> (bukan DO), filter WH yang mencakup gudang shipper/3PL akan menampilkan keluar stok di WH itu saat outbound di-approve — itu perilaku yang diharapkan.</li>
+        <li><b>Keputusan final:</b> samakan dengan <b>Real Time Stock By Location</b> — operator <b>wajib pilih gudang</b> (multi-select boleh) sebelum data/export jalan. <b>Tidak</b> default “semua gudang aktif” (terlalu berat untuk report periode).</li>
+        <li>Tanpa gudang terpilih: tabel kosong / tidak load data; export diblok (sama semangat RTS).</li>
+        <li>Karena Sales Outbound = <b>Outbound Approved</b>, pilih WH shipper/3PL akan menampilkan keluar di WH itu saat outbound di-approve.</li>
       </ul>
       <h4>Export</h4>
       <ul>
@@ -332,7 +331,7 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
   <article class="card"><span class="badge b-ans">6</span><p class="q">Products vs SKU</p><div class="answer-box">Satu kolom System Product (Code + Name).</div></article>
   <article class="card"><span class="badge b-ans">7</span><p class="q">Kolom ID</p><div class="answer-box">Hapus.</div></article>
   <article class="card"><span class="badge b-ans">8</span><p class="q">Definisi kolom mutasi</p><div class="answer-box">Lihat Final Requirement §3–§5 (termasuk anti double-count).</div></article>
-  <article class="card"><span class="badge b-ans">9</span><p class="q">Gudang</p><div class="answer-box">Multi-select; default semua gudang aktif.</div></article>
+  <article class="card"><span class="badge b-ans">9</span><p class="q">Gudang</p><div class="answer-box">Awal: multi-select, default semua aktif. <b>Revisi final:</b> samakan RTS By Location — wajib pilih gudang dulu (multi-select OK), tanpa default semua (performa).</div></article>
   <article class="card"><span class="badge b-ans">10</span><p class="q">Baris stok 0</p><div class="answer-box">Sembunyikan jika semua 0; toggle “Tampilkan stok 0”.</div></article>
   <article class="card"><span class="badge b-ans">11</span><p class="q">Export Excel</p><div class="answer-box">Ya; kolom sama; header periode &amp; gudang.</div></article>
   <article class="card"><span class="badge b-ans">12</span><p class="q">Company</p><div class="answer-box">Company yang sedang dipilih.</div></article>
@@ -347,10 +346,10 @@ table.def .yes{background:var(--green-soft);color:var(--green);font-weight:700;w
   <article class="card"><span class="badge b-ans">F6</span><p class="q">Unit</p><div class="answer-box">Primary unit SKU.</div></article>
   <article class="card"><span class="badge b-ans">F7</span><p class="q">Letak menu</p><div class="answer-box">SCM → Report → Inventory Report.</div></article>
   <article class="card"><span class="badge b-ans">F8</span><p class="q">Sales Outbound = DO atau Outbound Approved?</p><div class="answer-box"><b>Outbound Approved</b> (refer order platform &amp; general). Bukan DO — DO masih di WH shipper.</div></article>
-  <article class="card"><span class="badge b-ans">F9</span><p class="q">Filter gudang vs Real Time Stock</p><div class="answer-box">Inventory Report: multi-select, default semua WH aktif. RTS By Location: wajib pilih WH dulu (beda UX).</div></article>
+  <article class="card"><span class="badge b-ans">F9</span><p class="q">Filter gudang vs Real Time Stock</p><div class="answer-box"><b>Disamakan dengan RTS By Location:</b> wajib pilih WH dulu; multi-select OK; tidak default semua gudang.</div></article>
 </section>
 
-<p class="foot">Artifact OlshopERP · Inventory Report · v3 Sales Outbound=Outbound Approved; WH vs RTS</p>
+<p class="foot">Artifact OlshopERP · Inventory Report · v4 WH filter wajib seperti RTS By Location</p>
 </main>
 <script>
 (function(){
