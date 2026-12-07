@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory Report — Final Requirement</title>
+<style>
+:root{
+  --ink:#1c1917; --muted:#57534e; --line:#e7e5e4; --bg:#fafaf9; --card:#fff;
+  --teal:#0f766e; --teal-soft:#ccfbf1; --amber:#b45309; --amber-soft:#fef3c7;
+  --sky:#0369a1; --sky-soft:#e0f2fe; --green:#047857; --green-soft:#ecfdf5;
+  --font:"Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font)}
+.hero{background:linear-gradient(160deg,#1e3a5f 0%,#0f766e 70%);color:#fff;padding:28px 18px 20px}
+.hero-inner{max-width:860px;margin:0 auto}
+.hero h1{margin:0 0 8px;font-size:1.4rem;line-height:1.25}
+.hero p{margin:0;opacity:.95;max-width:70ch}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+.tabs{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap}
+.tab-btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:.95rem}
+.tab-btn[aria-selected="true"]{background:#fff;color:#0f766e;border-color:#fff}
+.panel{display:none;padding-top:16px}
+.panel.active{display:block}
+.note,.okbox{border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.note{background:var(--sky-soft);border:1px solid #bae6fd;color:#0c4a6e}
+.okbox{background:var(--teal-soft);border:1px solid #99f6e4}
+.okbox h2,.note h2,.section h2{margin:0 0 8px;font-size:1.05rem}
+.okbox ul{margin:0;padding-left:1.2rem}
+.okbox li{margin:4px 0}
+.section{margin:22px 0 8px}
+.section p{margin:6px 0 0;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card .q{font-weight:700;margin:0 0 8px}
+.card .why{color:var(--muted);font-size:.95rem;margin:0 0 10px}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;margin:0 6px 8px 0}
+.b-ans{background:var(--green-soft);color:var(--green)}
+.b-done{background:var(--teal-soft);color:var(--teal)}
+.answer-box{margin-top:10px;padding:12px;border-radius:12px;background:var(--green-soft);border:1px solid #a7f3d0;color:#065f46}
+.answer-box b{color:var(--green)}
+.acc{border:1px solid var(--line);border-radius:16px;background:var(--card);margin:12px 0;overflow:hidden}
+.acc-sum{list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;font-size:1.05rem;display:flex;justify-content:space-between;gap:12px}
+.acc-sum::-webkit-details-marker{display:none}
+.acc-sum::after{content:"+";color:var(--teal);font-size:1.2rem}
+.acc[open]>.acc-sum::after{content:"–"}
+.acc-body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.acc-body h4{margin:14px 0 6px;font-size:.95rem;color:var(--teal)}
+.acc-body ul{margin:0;padding-left:1.2rem}
+.acc-body li{margin:5px 0}
+.muted{color:var(--muted);font-size:.92rem}
+.grid2{display:grid;gap:10px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.mini{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafaf9}
+.mini b{display:block;margin-bottom:2px}
+.foot{margin-top:28px;color:var(--muted);font-size:.9rem}
+table.def{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:8px}
+table.def th,table.def td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.def th{background:#f5f5f4}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Inventory Report — Final Requirement</h1>
+    <p>Menu report stok per periode (baru). Jawaban end user sudah dikunci. Tab <b>Final Requirement</b> = spesifikasi. Tab <b>Questions</b> = arsip Q&amp;A.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" role="tab" id="tab-final" aria-selected="true" aria-controls="panel-final" type="button">Final Requirement</button>
+      <button class="tab-btn" role="tab" id="tab-questions" aria-selected="false" aria-controls="panel-questions" type="button">Questions (arsip)</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="panel active" id="panel-final" role="tabpanel" aria-labelledby="tab-final">
+  <div class="okbox">
+    <h2>Status</h2>
+    <ul>
+      <li><b>Nama menu:</b> Inventory Report</li>
+      <li><b>Jenis:</b> menu <b>baru</b> (bukan pengganti Real Time Stock / Product Ending Stock)</li>
+      <li>Jawaban end user dikunci (13 poin).</li>
+    </ul>
+  </div>
+
+  <details class="acc" open>
+    <summary class="acc-sum">1 · Identitas menu &amp; posisi</summary>
+    <div class="acc-body">
+      <h4>Keputusan</h4>
+      <ul>
+        <li>Nama di sidebar / sistem: <b>Inventory Report</b>.</li>
+        <li>Ini <b>menu baru</b>.</li>
+        <li>Menu lama tetap ada karena fungsinya beda:
+          <ul>
+            <li><b>Real Time Stock</b> / <b>Product Ending Stock</b> → snapshot stok saat ini / ending stock.</li>
+            <li><b>Inventory Report</b> → stok + mutasi dalam <b>periode tanggal</b> (opening → mutasi → ending).</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="acc" open>
+    <summary class="acc-sum">2 · Filter periode &amp; arti angka</summary>
+    <div class="acc-body">
+      <h4>Filter tanggal</h4>
+      <ul>
+        <li>Timezone: <b>WIB (Asia/Jakarta)</b>.</li>
+        <li>Batas jam: tanggal mulai <b>00:00</b> s/d tanggal selesai <b>23:59</b>.</li>
+      </ul>
+      <h4>Arti stok</h4>
+      <ul>
+        <li><b>Opening</b> = stok akhir hari <b>sebelum</b> tanggal mulai.</li>
+        <li><b>Ending</b> = stok akhir pada tanggal selesai.</li>
+        <li>Kolom mutasi = hanya transaksi yang terjadi <b>di dalam</b> periode.</li>
+      </ul>
+      <h4>Batas maksimal periode</h4>
+      <ul>
+        <li><b>Maksimal 31 hari</b> untuk tahap awal.</li>
+        <li>Bisa dinaikkan ke <b>3 bulan</b> setelah performa terbukti aman.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="acc" open>
+    <summary class="acc-sum">3 · Grain baris &amp; kolom identitas</summary>
+    <div class="acc-body">
+      <ul>
+        <li>Satu baris = <b>1 gudang + 1 SKU</b> (bukan level lokasi/rak).</li>
+        <li>Kolom produk: <b>cukup satu kolom System Product</b> (Code + Name). Tidak perlu pisah Products vs SKU seperti mockup UPFOS.</li>
+        <li>Kolom <b>ID dihapus</b> (tidak ditampilkan).</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="acc" open>
+    <summary class="acc-sum">4 · Definisi kolom mutasi</summary>
+    <div class="acc-body">
+      <table class="def">
+        <thead><tr><th>Kolom</th><th>Definisi (final)</th></tr></thead>
+        <tbody>
+          <tr><th>Sales Outbound</th><td>Keluar karena order penjualan yang sudah <b>DO / shipped</b> — bukan sekadar order dibuat.</td></tr>
+          <tr><th>Return Order Inbound</th><td>Masuk dari <b>sales return</b> dan <b>failed ship</b> yang sudah diterima gudang.</td></tr>
+          <tr><th>Inbound</th><td>Masuk dari <b>PO / purchase inbound</b>, <b>transfer antar gudang (masuk)</b>, dan <b>hasil produksi / assembly</b>.</td></tr>
+          <tr><th>Outbound</th><td>Keluar non-penjualan: <b>transfer antar gudang (keluar)</b>, <b>pemakaian komponen assembly</b>, <b>Retur PO</b>.</td></tr>
+          <tr><th>Correction</th><td><b>Stock Addition</b>, <b>Stock Deduction</b>, dan <b>Opname</b>.</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:10px">Opening / Ending mengikuti aturan periode di bagian 2.</p>
+    </div>
+  </details>
+
+  <details class="acc" open>
+    <summary class="acc-sum">5 · Filter gudang, stok 0, SKU nonaktif, company</summary>
+    <div class="acc-body">
+      <h4>Gudang</h4>
+      <ul>
+        <li>Bisa dipilih <b>multi-select</b>.</li>
+        <li>Default: <b>semua gudang aktif</b>.</li>
+      </ul>
+      <h4>Baris stok 0</h4>
+      <ul>
+        <li>Default: <b>sembunyikan</b> jika opening, semua mutasi, dan ending = 0.</li>
+        <li>Sediakan toggle <b>“Tampilkan stok 0”</b>.</li>
+      </ul>
+      <h4>SKU nonaktif / dihapus</h4>
+      <ul>
+        <li><b>Tetap muncul</b> jika ada saldo atau mutasi di periode tersebut.</li>
+        <li>Jika tidak ada keduanya → sembunyikan.</li>
+      </ul>
+      <h4>Company</h4>
+      <ul>
+        <li>Hanya data <b>company yang sedang dipilih</b>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="acc" open>
+    <summary class="acc-sum">6 · Export Excel</summary>
+    <div class="acc-body">
+      <ul>
+        <li><b>Ya</b>, wajib ada Export Excel.</li>
+        <li>Kolom sama persis dengan tabel di layar.</li>
+        <li>Header file ditambah info <b>periode</b> dan <b>gudang</b>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="section">
+    <h2>Developing / Testing effort (kasar)</h2>
+    <p>Bukan janji jadwal — untuk diskusi prioritas.</p>
+  </div>
+  <div class="grid2">
+    <div class="mini"><b>Developing effort</b>sedang–berat (periode opening/ending + mapping mutasi multi-sumber + filter gudang)</div>
+    <div class="mini"><b>Testing effort</b>berat (banyak jenis dokumen mutasi; edge stok 0 / SKU nonaktif; batas 31 hari)</div>
+  </div>
+</section>
+
+<section class="panel" id="panel-questions" role="tabpanel" aria-labelledby="tab-questions" hidden>
+  <div class="note">
+    <h2>Arsip pertanyaan &amp; jawaban</h2>
+    <p style="margin:0">Jejak keputusan end user (13 poin). Tidak dihapus.</p>
+  </div>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">1. Nama Menu</p><div class="answer-box"><b>Inventory Report</b></div></article>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">2. Menu baru atau perbaikan?</p><div class="answer-box"><b>Menu baru.</b> Real Time Stock &amp; Product Ending Stock tetap ada (snapshot vs periode).</div></article>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">3. Arti filter tanggal</p><div class="answer-box">Opening = stok akhir hari sebelum tanggal mulai; Ending = stok akhir tanggal selesai; mutasi hanya dalam periode. Timezone <b>WIB</b>, jam <b>00:00–23:59</b>.</div></article>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">4. Batas maksimal periode</p><div class="answer-box"><b>Maksimal 31 hari</b> untuk awal; bisa naik ke <b>3 bulan</b> setelah performa terbukti.</div></article>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">5. Level satu baris data</p><div class="answer-box"><b>1 gudang + 1 SKU</b> (bukan lokasi/rak).</div></article>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">6. Kolom Products vs SKU</p><div class="answer-box">Cukup <b>satu kolom System Product (Code + Name)</b>.</div></article>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">7. Kolom ID</p><div class="answer-box"><b>Hapus.</b></div></article>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">8. Definisi kolom mutasi</p><div class="answer-box">
+    <ul style="margin:8px 0 0;padding-left:1.2rem">
+      <li><b>Sales Outbound</b> — DO/shipped (bukan order dibuat saja)</li>
+      <li><b>Return Order Inbound</b> — sales return + failed ship sudah diterima gudang</li>
+      <li><b>Inbound</b> — PO/purchase inbound, transfer masuk, assembly/produksi</li>
+      <li><b>Outbound</b> — transfer keluar, komponen assembly, Retur PO</li>
+      <li><b>Correction</b> — Stock Addition, Deduction, Opname</li>
+    </ul>
+  </div></article>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">9. Gudang yang masuk report</p><div class="answer-box">Multi-select; default <b>semua gudang aktif</b>.</div></article>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">10. Baris stok 0</p><div class="answer-box">Sembunyikan jika opening + semua mutasi + ending = 0. Toggle <b>“Tampilkan stok 0”</b>.</div></article>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">11. Export Excel</p><div class="answer-box">Ya; kolom sama dengan tabel; header + info periode &amp; gudang.</div></article>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">12. Company</p><div class="answer-box">Company yang sedang dipilih saja.</div></article>
+
+  <article class="card"><span class="badge b-ans">Jawaban</span><p class="q">13. SKU nonaktif / dihapus</p><div class="answer-box">Tetap muncul jika ada saldo atau mutasi di periode; kalau tidak ada keduanya → sembunyikan.</div></article>
+</section>
+
+<p class="foot">Artifact OlshopERP · Inventory Report · jawaban end user dikunci</p>
+</main>
+<script>
+(function(){
+  const tabs=[
+    {btn:document.getElementById('tab-final'),panel:document.getElementById('panel-final')},
+    {btn:document.getElementById('tab-questions'),panel:document.getElementById('panel-questions')},
+  ];
+  function activate(target){
+    tabs.forEach(({btn,panel})=>{
+      const on=btn===target;
+      btn.setAttribute('aria-selected',on?'true':'false');
+      panel.classList.toggle('active',on);
+      panel.hidden=!on;
+    });
+    history.replaceState(null,'', target.id==='tab-questions'?'#questions':'#final');
+  }
+  tabs.forEach(({btn})=>btn.addEventListener('click',()=>activate(btn)));
+  activate(location.hash==='#questions'?document.getElementById('tab-questions'):document.getElementById('tab-final'));
+})();
+</script>
+</body>
+</html>
